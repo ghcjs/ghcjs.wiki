@@ -5,8 +5,7 @@ and 15 (performance benchmarking), we need to have a test-suite that
 would execute the compiled code in all (most) of the major
 browsers.
 
-The best solution appears to be using [http://seleniumhq.org](Selenium
-2), which also has Haskell bindings (see package 'webdriver' on
+The best solution appears to be using [Selenium 2](http://seleniumhq.org), which also has Haskell bindings (see package 'webdriver' on
 Hackage). This would allow us to test the output of GHCJS with
 most major browsers (Firefox, IE, Chrome, Opera). The only
 inconvenience seems to be the requirement for the test machine to have
