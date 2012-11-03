@@ -31,6 +31,7 @@ Gen2 is the new, high performance, code generator for GHCJS, that will hopefully
 7. Standalone/integrated compiler usability
     - Try to get standalone working with GTK
     - See if Yesod devel server needs to be changed to support the standalone build
+    - simple development thing that can recompile files automatically when hs file changed?
 8. Cool demonstrations and example projects
     - FRP is hot, realtime too, some simple action game?
     - some `traditional` web application, interact with jquery-ui, do some client-server requests?
