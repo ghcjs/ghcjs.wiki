@@ -17,6 +17,7 @@ Gen2 is the new, high performance, code generator for GHCJS, that will hopefully
 4. Linker improvements (hamish/luite)
     - external file format to specify function-level dependencies?
     - extend linker to support Gen2
+    - keep memory usage of new linker in check (3.5GB is too much)
 5. Optimizer (unassigned)
     - add optimizer passes to remove unnecessary assignments `var x = y; var z = x;` -> `var z = y;`
     - dataflow analysis to update `hp` and `sp` only once per function call (closure doesn't do this)
