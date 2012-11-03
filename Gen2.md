@@ -28,6 +28,10 @@ Gen2 is the new, high performance, code generator for GHCJS, that will hopefully
     - include some benchmarks in tests (or just performance statistics for all of them) to catch performance regressions
     - add Travis-ci ( http://travis-ci.org ), possibly add tests/automatic builds for 3rd party libs
     - make sure that existing Gen2 RTS and GC tests run in the test suite (luite)
-7. Cool demonstrations and example projects
+7. Standalone/integrated compiler usability
+    - Try to get standalone working with GTK
+    - See if Yesod devel server needs to be changed to support the standalone build
+8. Cool demonstrations and example projects
     - FRP is hot, realtime too, some simple action game?
     - some `traditional` web application, interact with jquery-ui, do some client-server requests?
+    - example for major web frameworks (yesod, snap?) that includes both ghcjs and native (server-side) code
