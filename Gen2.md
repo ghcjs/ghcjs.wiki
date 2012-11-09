@@ -7,7 +7,7 @@ Gen2 is the new, high performance, code generator for GHCJS, that will hopefully
     - no direct way to declare a variable with a specific name: `x :: String, [jmacro| var \`(x)\`; y \`(x)\` |]`
     - get Gershom to release a version with the improvements before Gen2 is released.
 2. Generator cleanups/fixes (luite)
-    - Cleanup of object information tagging (in progress)
+    - Cleanup of object information tagging (done)
     - Finish GC to collect objects from the static heap
 3. Generator functionality (luite)
     - Add implementation for missing parts in `Gen2.Generator`, like letrec
@@ -37,3 +37,5 @@ Gen2 is the new, high performance, code generator for GHCJS, that will hopefully
     - FRP is hot, realtime too, some simple action game?
     - some `traditional` web application, interact with jquery-ui, do some client-server requests?
     - example for major web frameworks (yesod, snap?) that includes both ghcjs and native (server-side) code
+9. RTS support code
+    - write some arbitrary precision integer library that uses the same representation as GMP
