@@ -9,6 +9,7 @@ Gen2 is the new, high performance, code generator for GHCJS, that will hopefully
 2. Generator cleanups/fixes (luite)
     - Cleanup of object information tagging (done)
     - Finish GC to collect objects from the static heap
+    - Improve generational GC's promotion strategy (delay promoting until object survives 2 minor GC)
 3. Generator functionality (luite)
     - Add implementation for missing parts in `Gen2.Generator`, like letrec
     - implement more primops
