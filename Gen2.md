@@ -25,6 +25,7 @@ Gen2 is the new, high performance, code generator for GHCJS, that will hopefully
     - add optimizer passes to remove unnecessary assignments `var x = y; var z = x;` -> `var z = y;`
     - dataflow analysis to update `hp` and `sp` only once per function call (closure doesn't do this)
     - optimize register/stack: remove push/store if we know that the same value is already there
+    - optimize stack frame layout: try to avoid repushes by reordering variables
     - if function calls itself directly, avoid going through the trampoline but convert to local loop (a limited number of times, to keep thread scheduling working)
     - can we use Hoopl for this, perhaps folding over the (JMacro) AST with uniplate or lens is better?
 6. Testing and test suite (hamish)
