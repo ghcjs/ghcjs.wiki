@@ -2,6 +2,7 @@ Gen2 is the new, high performance, code generator for GHCJS, that will hopefully
 
 1. JMacro improvements/fixes (unassigned)
     - `x.length-1` is parsed/printed as `x.length(-1)`
+    - operator `-=` doesn't work
     - add missing `ToJExpr` instances for `Ident` and `JVal`
     - empty case statements, like: `case 1: case 2: somestat();` cause parser problems
     - no direct way to declare a variable with a specific name: `x :: String, [jmacro| var \`(x)\`; y \`(x)\` |]`
