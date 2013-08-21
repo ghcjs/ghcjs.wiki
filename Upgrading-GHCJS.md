@@ -1,6 +1,6 @@
 Upgrading GHCJS from a previous installation.
 
-Assuming you've installed GHCJS using the (ghcjs-build)[https://github.com/ghcjs/ghcjs-build] scripts you should do the following:
+Assuming you've installed GHCJS using the [ghcjs-build](https://github.com/ghcjs/ghcjs-build) scripts you should do the following:
 
 - Outside the VM: Run the `update_ghcjs.sh` script; this will pull the latest ghcjs version
 - Inside the VM: 
