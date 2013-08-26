@@ -1,3 +1,12 @@
+### Upgrading build references to point to the latest version
+
+If you want build a new VM to test the latest revisions of GHCJS instead of the ones pointed to by the submodules in `ghcjs-boot`, use this:
+
+```
+scripts/update_ghcjs.sh
+vagrant up
+```
+
 ### Upgrading GHCJS from a previous installation (non-prebuilt branch).
 
 Assuming you've installed GHCJS using the [ghcjs-build](https://github.com/ghcjs/ghcjs-build) scripts you should do the following:
@@ -12,8 +21,6 @@ cd
 rm -rf ghcjs-dom/dist ghcjs-jquery/dist
 cabal install --ghcjs ./ghcjs-dom ./ghcjs-jquery
   ```
-
-- Outside the VM: Run the `update_ghcjs.sh` script; this will pull the latest ghcjs version
 
 ### Updating prebuilt version
 
