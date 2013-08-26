@@ -1,4 +1,4 @@
-# Upgrading GHCJS from a previous installation (non-prebuilt branch).
+### Upgrading GHCJS from a previous installation (non-prebuilt branch).
 
 Assuming you've installed GHCJS using the [ghcjs-build](https://github.com/ghcjs/ghcjs-build) scripts you should do the following:
 
@@ -19,7 +19,7 @@ cabal install --ghcjs ./ghcjs-boot/libraries/bytestring \
                       ./ghcjs-jquery
   ```
 
-# Updating prebuilt version
+### Updating prebuilt version
 
 _Make sure that you have the latest configuration by doing `git pull`_
 
