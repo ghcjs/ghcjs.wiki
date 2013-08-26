@@ -1,4 +1,4 @@
-Upgrading GHCJS from a previous installation.
+# Upgrading GHCJS from a previous installation (non-prebuilt branch).
 
 Assuming you've installed GHCJS using the [ghcjs-build](https://github.com/ghcjs/ghcjs-build) scripts you should do the following:
 
@@ -18,3 +18,8 @@ cabal install --ghcjs ./ghcjs-boot/libraries/bytestring \
                       ./ghcjs-dom \
                       ./ghcjs-jquery
   ```
+
+# Updating prebuilt version
+
+Just run `vagrant provision` and it should fetch the latest build.
+Please note that the provision script does not check your current build version and always downloads the archive with the binaries (~600mb)
