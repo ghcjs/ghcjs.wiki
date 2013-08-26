@@ -21,5 +21,7 @@ cabal install --ghcjs ./ghcjs-boot/libraries/bytestring \
 
 # Updating prebuilt version
 
+_Make sure that you have the latest configuration by doing `git pull`_
+
 Just run `vagrant provision` and it should fetch the latest build.
 Please note that the provision script does not check your current build version and always downloads the archive with the binaries (~600mb)
