@@ -2,22 +2,18 @@
 
 Assuming you've installed GHCJS using the [ghcjs-build](https://github.com/ghcjs/ghcjs-build) scripts you should do the following:
 
-- Outside the VM: Run the `update_ghcjs.sh` script; this will pull the latest ghcjs version
 - Inside the VM: 
-  1. Recompile ghcjs: `cd ~/ghcjs && cabal install --enable-executable-dynamic`. 
-  2. Reboot ghcjs: `cd ~/ghcjs-boot && ghcjs-boot --reboot`, where `~/ghcjs-boot` is the directory with (patched) GHC sources
-  3. Reinstall core libraries: 
+  1. Update and recompile ghcjs: `cd ~/ghcjs && git pull && cabal install --enable-executable-dynamic`. 
+  2. Update and install the core libraries: `ghcjs-boot --init`
+  3. Update shims: `cd ~/.ghcjs/GHCJS-VERSION/shims && git pull`
+  4. Install more libraries if you need them: 
   ```
 cd
-cabal install --ghcjs ./ghcjs-boot/libraries/bytestring \
-                      ./ghcjs-boot/libraries/unix \
-                      ./ghcjs-boot/libraries/directory \
-                      ./ghcjs-boot/libraries/process \
-                      ./ghcjs-prim \
-                      ./ghcjs-base \
-                      ./ghcjs-dom \
-                      ./ghcjs-jquery
+rm -rf ghcjs-dom/dist ghcjs-jquery/dist
+cabal install --ghcjs ./ghcjs-dom ./ghcjs-jquery
   ```
+
+- Outside the VM: Run the `update_ghcjs.sh` script; this will pull the latest ghcjs version
 
 ### Updating prebuilt version
 
