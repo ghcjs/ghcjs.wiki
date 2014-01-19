@@ -7,3 +7,4 @@ Blog posts, examples and tutorials
 Talks
 
 - @luite gave a talk about GHCJS during the [[http://www.haskell.org/haskellwiki/ZuriHac2013#FP_Afternoon][FP Afternoon conference]]. The slides are available [[https://github.com/meiersi/HaskellerZ/blob/master/meetups/20130829-FPAfternoon_GHCJS/20130829-FPAfternoon_GHCJS.pdf?raw=true][here]].
+- NY-Haskell [[https://vimeo.com/80895330][video]] on GHCJS. The sound is rather horrible, though.
