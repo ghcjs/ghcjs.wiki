@@ -4,7 +4,7 @@ So your program using GHCJS is done? Great! This guide contains some tips for de
 
 ### Compile for the browser
 
-Normally, programs compiled by GHCJS have code for multiple environments. This way, a program run with `node.js` can read and write files and start other programs for example. If you want a program that only needs to run in the browser, compile with `-DGHCJS_BROWSER` to remove all the non-browser code.
+Normally, programs compiled by GHCJS have code for multiple environments. This way, a program run with `node.js` can read and write files and start other programs. If you want a program that only needs to run in the browser, compile your `jsexe` with `-DGHCJS_BROWSER` to remove all the non-browser code (this only affects executables).
 
 ### File locations
 
