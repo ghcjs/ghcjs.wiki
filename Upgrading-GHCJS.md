@@ -4,7 +4,7 @@ If you have an existing GHCJS installation and want to upgrade to a later versio
 
  - install `Cabal` and `cabal-install` from the `ghcjs` branch of https://github.com/ghcjs/cabal.git
  - clean the cabal setup exe cache by removing the contents of `~/.cabal/setup-exe-cache`
- - install the latest `ghcjs-prim` and `ghcjs` packages
+ - install the latest `ghcjs-prim`, `haddock-internal` and `ghcjs` packages
  - run `ghcjs-boot --dev --clean` to remove the previous installation and build the libraries
 
 ### upgrading specific parts
