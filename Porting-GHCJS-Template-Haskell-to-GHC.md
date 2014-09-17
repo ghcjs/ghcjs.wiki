@@ -84,7 +84,12 @@ There are basically two steps. The first is to make compiling the splices to lib
     - Automate loading the dylibs from the `hscCompileCoreExpr` hook and make sure that running multiple splices for a module works correctly without restarting the server. Don't bother getting the result to GHC yet, just return a hardcoded result like before.
     - Create a test package with modules A, B, C where all contain TH splices, B depends on A, C depends on A and B. This will require code to be loaded from an incomplete package. You'll need to build a dylib each time you need to run TH for a new module. Your compiled splices will depend on these libraries.
         - Ideally you build a dylib with only the new modules since the last dylib you built, but this isn't absolutely necessary.
-        - Contrary to code for splices, which gets passed explicitly to `hscCompileCoreExpr` and compiled to a special module name, the modules A, B, C are just part of the package GHC is compiling. You may need to query `DynFlags` to find their object files.
+        - Contrary to code for splices, which gets passed explicitly to `hscCompileCoreExpr` and compiled to a special module name, the modules A, B, C are just part of the package GHC is compiling. You may need to query `DynFlags` to find their object files or use other hooks (like `Hooks.runPhaseHook`) to catch them as they are being built.
+
+After loading shared libraries works (for regular and cross compilers), support for static linking should be added for platforms that do not have dynamic libs (or GHC installations that do not have dynamic libs built):
+  - In the `hscCompileCoreExpr` hook, when the first splice is requested, compile a Template Haskell runner program, statically linked with all dependencies.
+  - The runner program should load the object files from the current package as they come in, using the GHCi linker (`Linker` module).
+  - You may want to split off the parts of the GHC library that need to be built for the target environment to a separate package.
 
 ### Merge template-haskell changes and implement communication between the server and client.
 
