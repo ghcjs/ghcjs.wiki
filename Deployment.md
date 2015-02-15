@@ -22,7 +22,7 @@ GHCJS produces pretty-printed output that is optimized for readability rather th
 
 If you already have a working [node.js](http://nodejs.org/) installation, using the [closurecompiler](https://github.com/dcodeIO/ClosureCompiler.js) NPM package is the easiest way to get started. Since closure compiler is written in Java, install a JVM first, then run:
 
-    $ npm install closurecompiler
+    $ npm install closurecompiler -g
 
 Since GHCJS programs use the node.js libraries, you need to tell closure to use the externs for them (unless you compiled your program with `-DGHCJS_BROWSER`). Use the following command to minify a file:
 
