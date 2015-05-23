@@ -85,13 +85,13 @@ If you have a website with multiple pages that share most of their code, you can
 
 First, you generate the shared code from a module that depends on all parts of the library that you want included. The shared code will not contain the code for the module itself, but it does contain all dependencies from other modules and packages (including external `js-sources`):
 
-    $ ghcjs -O -o sharedBits --generate-base=TestLinkBase TestLinkMain.hs
+    $ ghcjs -O -o sharedBits -generate-base TestLinkBase TestLinkMain.hs
 
 This compiles [TestLinkMain](https://github.com/ghcjs/ghcjs/blob/master/test/TestLinkMain.hs), but instead of linking a full `jsexe`, it builds a bundle of all the code that the [TestLinkBase](https://github.com/ghcjs/ghcjs/blob/master/test/TestLinkBase.hs) module depends on.
 
 To use this bundle, run:
 
-    $ ghcjs -O -o specificBits --use-base=sharedBits.jsexe/out.base.symbs SpecificPageMain.hs
+    $ ghcjs -O -o specificBits -use-base sharedBits.jsexe/out.base.symbs SpecificPageMain.hs
 
 This compiles the `SpecificPageMain` program, but leaves out everything that is already in `sharedBits`. To use the result on a page, you need to include in this order:
 
