@@ -24,6 +24,7 @@ This should give you working ghcjs environment on GHC 7.10.(1|2)
 
 ```
 ### Cabal has to be newer than 1.22.3, I have Cabal 1.22.4 and cabal-install 1.22.6
+cabal install Cabal
 cabal install Cabal cabal-install
 
 ### If you use sandboxes:
