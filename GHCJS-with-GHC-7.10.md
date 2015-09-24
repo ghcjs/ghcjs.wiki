@@ -2,7 +2,7 @@ GHCJS is compatible with GHC 7.10, and in some aspects it's already better than 
 
 # building
 
-You need to use `improved-base` branch for `ghcjs`. You need to use `ghcjs-prim` that is inside `ghcjs` repo (not the separate one).
+You need to use `improved-base` branch for `ghcjs`.`ghcjs-prim` is no longer required to be installed "by hand". It now lives inside `ghcjs` repo (not the separate one). The files are also built and installed as part of the compiler itself, in the `ghcjs` package.  The sources can be found in the `ghcjs/lib/ghcjs-prim` directory.
 
 # booting:
 
@@ -43,7 +43,7 @@ cabal install alex happy
 
 git clone https://github.com/ghcjs/ghcjs.git -b improved-base
 
-cabal install ./ghcjs ./ghcjs/lib/ghcjs-prim
+cabal install ./ghcjs
 
 ghcjs-boot --dev --ghcjs-boot-dev-branch improved-base --shims-dev-branch improved-base
 ```
