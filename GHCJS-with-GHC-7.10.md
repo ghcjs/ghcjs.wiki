@@ -2,20 +2,20 @@ GHCJS is compatible with GHC 7.10, and in some aspects it's already better than 
 
 # building
 
-You need to use `improved-base` branch for `ghcjs`.`ghcjs-prim` is no longer required to be installed "by hand". It now lives inside `ghcjs` repo (not the separate one). The files are also built and installed as part of the compiler itself, in the `ghcjs` package.  The sources can be found in the `ghcjs/lib/ghcjs-prim` directory.
+You need to use `master` branch for `ghcjs`.`ghcjs-prim` is no longer required to be installed "by hand". It now lives inside `ghcjs` repo (not the separate one). The files are also built and installed as part of the compiler itself, in the `ghcjs` package.  The sources can be found in the `ghcjs/lib/ghcjs-prim` directory.
 
 # booting:
 
-You need to tell `ghcjs-boot` to use the `improved-base` branch
+You need to tell `ghcjs-boot` to use the `master` branch
 
 ```
-ghcjs-boot --dev --ghcjs-boot-dev-branch improved-base --shims-dev-branch improved-base
+ghcjs-boot --dev --ghcjs-boot-dev-branch master --shims-dev-branch master
 ```
 
 Use the `--clean` flag if you've booted with the wrong branch:
 
 ```
-ghcjs-boot --clean --dev --ghcjs-boot-dev-branch improved-base --shims-dev-branch improved-base
+ghcjs-boot --clean --dev --ghcjs-boot-dev-branch master --shims-dev-branch master
 ```
  
 # in summary
