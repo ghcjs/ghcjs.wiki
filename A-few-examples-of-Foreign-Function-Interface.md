@@ -1,3 +1,5 @@
+These were copied from [here](http://pasberth.github.io/cheatsheet/ghcjs-cheatsheet.html). I did not test them, but just added theme here thinking they might be useful. They might be outdated
+
 ```
 {-# LANGUAGE JavaScriptFFI      #-}
 {-# LANGUAGE OverloadedStrings  #-}
