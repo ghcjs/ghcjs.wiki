@@ -6,7 +6,7 @@ Just execute again the commands in the [Quick Start section](https://github.com/
 
 ```
 $ cabal install http://ghcjs.luite.com/master.tar.gz
-$ ghcjs-boot
+$ ghcjs-boot --clean
 ```
 
 ## Older docs
