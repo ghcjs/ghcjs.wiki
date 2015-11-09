@@ -1,5 +1,18 @@
 # upgrading GHCJS
 
+## With a recent version
+
+Just execute again the commands in the [Quick Start section](https://github.com/ghcjs/ghcjs#quick-start) of the README, adding `--clean` to `ghcjs-boot`, like this:
+
+```
+$ cabal install http://ghcjs.luite.com/master.tar.gz
+$ ghcjs-boot
+```
+
+## Older docs
+
+The following docs might be outdated, but you could get some useful info from them, for some corner cases.
+
 If you have an existing GHCJS installation and want to upgrade to a later version, do the following in this order:
 
  - install `Cabal` and `cabal-install` from the `ghcjs` branch of https://github.com/ghcjs/cabal.git
