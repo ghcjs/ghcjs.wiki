@@ -12,7 +12,7 @@ GHCJS bundles JavaScript sources from packages and the runtime system in the `li
 
 (TODO: files are run through `cpp` when they are collected. the file lists should contain the cpp options)
 
-`rts.js` contains the automatically generated parts for the runtime system. The file is always the same for the same compilation settings (there are some differences if you enable profiling or assertions) so you can choose o load it from a static location where it can be cached.
+`rts.js` contains the automatically generated parts for the runtime system. The file is always the same for the same compilation settings (there are some differences if you enable profiling or assertions) so you can choose to load it from a static location where it can be cached.
 
 `out.js` contains the compiled Haskell code. See `out.js.stats` for information about how much code comes from each package / module.
 
