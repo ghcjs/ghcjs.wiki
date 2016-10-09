@@ -38,6 +38,15 @@ stack exec -- ghcjs --interactive
 
 Strangely, some versions of GHCJS don't support REPL. Thus, if GHCJS reports that it doesn't support interactive REPL, change the version of GHCJS in `stack.yaml` and try again.
 
+## Interacting with JavaScript
+
+* Running Haskell threads
+* The `JSRef` type
+* Event handling and callbacks
+* Unboxed arrays and `ArrayBuffer`
+* The `javascript` foreign import calling convention
+* Using `ccall` imports
+
 ## To be described here
 
 * GHCJS features and limitations
@@ -50,13 +59,6 @@ Strangely, some versions of GHCJS don't support REPL. Thus, if GHCJS reports tha
   * minification and compression
   * custom deployment
   * advanced linking: multiple bundles for incremental loading
-* Interacting with JavaScript
-  * Running Haskell threads
-  * The `JSRef` type
-  * Event handling and callbacks
-  * Unboxed arrays and `ArrayBuffer`
-  * The `javascript` foreign import calling convention
-  * Using `ccall` imports
 * The GHCJS runtime
   * Runtime settings
   * Haskell data: The stack and heap
