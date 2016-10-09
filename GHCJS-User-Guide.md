@@ -30,7 +30,7 @@ or
 stack repl
 ```
 
-If the version of stack is below 1.2.0, `stack ghci` or `stack repl` may not work. In that case, try
+With some versions of stack or GHCJS, `stack ghci` or `stack repl` may not work. In that case, try
 
 ```
 stack exec -- ghcjs --interactive
