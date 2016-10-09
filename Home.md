@@ -2,9 +2,9 @@ Welcome to the ghcjs wiki!
 
 ### For users
 
+- [[GHCJS User Guide|GHCJS-User-Guide]]
 - [Articles and blogs about GHCJS](https://github.com/ghcjs/ghcjs/wiki/Articles-and-blogs-about-GHCJS)
 - [Upgrading your GHCJS installation](https://github.com/ghcjs/ghcjs/wiki/Upgrading-GHCJS)
-- [[GHCJS User Guide|GHCJS-User-Guide]]
 
 ### For developers
 
