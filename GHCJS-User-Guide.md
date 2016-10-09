@@ -1,9 +1,44 @@
-Introduction
-============
+## Introduction
 
 Using GHCJS is mostly the same as working with GHC: Most of the command-line options are the same, you install packages with Cabal. This page is for end users, a page with developer information will be added later.
 
-To be described here:
+## Basic Project Setup with Stack
+
+A basic understanding of stack is assumed in this section. Before diving into the explanation, I'd like to mention that Chris Allen offers a [ghcjs starter project](https://github.com/bitemyapp/ghcjs-starter-project). You can learn details of setting up a GHCJS project with his starter kit.
+
+First, learn to setup your `stack.yaml` for GHCJS from https://docs.haskellstack.org/en/stable/ghcjs/. After setting up `stack.yaml` for GHCJS, execute
+
+```
+stack setup
+```
+
+to install GHCJS. You can build your project with
+
+```
+stack build
+```
+
+To launch GHCJS REPL, execute
+
+```
+stack ghci
+```
+
+or
+
+```
+stack repl
+```
+
+If the version of stack is below 1.2.0, `stack ghci` or `stack repl` may not work. In that case, try
+
+```
+stack exec -- ghcjs --interactive
+```
+
+Strangely, some versions of GHCJS don't support REPL. Thus, if GHCJS reports that it doesn't support interactive REPL, change the version of GHCJS in `stack.yaml` and try again.
+
+## To be described here
 
 * GHCJS features and limitations
 * Installing and booting GHCJS
