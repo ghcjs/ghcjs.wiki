@@ -6,7 +6,7 @@ Using GHCJS is mostly the same as working with GHC: Most of the command-line opt
 
 A basic understanding of stack is assumed in this section. Before diving into the explanation, I'd like to mention that Chris Allen offers a [ghcjs starter project](https://github.com/bitemyapp/ghcjs-starter-project). You can learn details of setting up a GHCJS project with his starter kit.
 
-First, learn to setup your `stack.yaml` for GHCJS from https://docs.haskellstack.org/en/stable/ghcjs/. After setting up `stack.yaml` for GHCJS, execute
+First, learn to set up your `stack.yaml` for GHCJS from https://docs.haskellstack.org/en/stable/ghcjs/. After setting up `stack.yaml` for GHCJS, execute
 
 ```
 stack setup
