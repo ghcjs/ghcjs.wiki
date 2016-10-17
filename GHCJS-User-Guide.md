@@ -38,6 +38,10 @@ stack exec -- ghcjs --interactive
 
 Strangely, some versions of GHCJS don't support REPL. Thus, if GHCJS reports that it doesn't support interactive REPL, change the version of GHCJS in `stack.yaml` and try again.
 
+### Stack Installation Path
+
+It seems ghcjs programs built by stack are stored in `stack path --dist-dir` and `stack path --local-install-dir`. If you want to know more stack paths, execute `stack path` on a shell.
+
 ## Interacting with JavaScript
 
 * Running Haskell threads
