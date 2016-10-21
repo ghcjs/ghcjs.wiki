@@ -64,7 +64,6 @@ It seems ghcjs programs built by stack are stored in `stack path --dist-dir` and
   * Haskell data: The stack and heap
   * The main loop and scheduler: Synchronous and asynchronous threads
   * Memory management: CAFs and weak references
-* Working with packages and non-Haskell dependencies (shims)
 * Command line reference (differences from GHC only)
 * Debugging, tracing and profiling
   * debug information
