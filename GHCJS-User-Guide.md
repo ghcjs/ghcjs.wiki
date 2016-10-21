@@ -44,12 +44,8 @@ It seems ghcjs programs built by stack are stored in `stack path --dist-dir` and
 
 ## Interacting with JavaScript
 
-* Running Haskell threads
-* The `JSRef` type
-* Event handling and callbacks
-* Unboxed arrays and `ArrayBuffer`
-* The `javascript` foreign import calling convention
-* Using `ccall` imports
+* [Foreign Function Interface (FFI)](https://github.com/ghcjs/ghcjs/blob/master/doc/foreign-function-interface.md)
+* [Marhsalling between Javascript and Haskell](https://github.com/ghcjs/ghcjs-base/)
 
 ## To be described here
 
