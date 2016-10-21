@@ -1,6 +1,6 @@
 ## Introduction
 
-Using GHCJS is mostly the same as working with GHC: Most of the command-line options are the same, you install packages with Cabal. This page is for end users, a page with developer information will be added later.
+Using GHCJS is mostly the same as working with GHC: Most of the command-line options are the same, you install packages with Cabal or Stack. This page is for end users, a page with developer information will be added later.
 
 ## Basic Project Setup with Stack
 
