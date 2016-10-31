@@ -33,7 +33,7 @@ stack repl
 With some versions of stack or GHCJS, `stack ghci` or `stack repl` may not work. In that case, try
 
 ```
-stack exec -- ghcjs --interactive
+stack exec ghcjs -- --interactive
 ```
 
 Strangely, some versions of GHCJS don't support REPL. Thus, if GHCJS reports that it doesn't support interactive REPL, change the version of GHCJS in `stack.yaml` and try again.
