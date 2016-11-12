@@ -73,8 +73,11 @@ setup-info:
 
 packages:
 - '.'
-- '../ghcjs-base'
+- location: '../ghcjs-base'
+  extra-dep: true
 ```
+
+It is important to understand `extra-dep` in `packages` field. By default, every package in `packages` is treated as a part of the project. `stack ghci` tries to interpret every module in every package that is a part of the project. Thus, if you executed `stack ghci`, it would interpret `.` and `../ghcjs-base` and be crashed by a segmentation fault. If `extra-dep` was true for `../ghcjs-base`, `../ghcjs-base` would be treated as a local dependency, and it would not be interpreted. By avoiding interpretation of modules in `../ghcjs-base`, you can avoid segmentation faults.
 
 You can choose a different combination of resolver and compiler that suits your needs. Set up GHCJS compiler with the following command if you haven't set up the compiler, yet.
 
@@ -82,11 +85,9 @@ You can choose a different combination of resolver and compiler that suits your 
 stack setup
 ```
 
-Are we aredy to execute `stack ghci` in `/repo/ghcjs-base-repl`? Not yet. `stack ghci` tries to interpret every module in every package from `packages` in `stack.yaml`. Thus, if you executed `stack ghci`, it would interpret every module of `../ghcjs-base` and be crashed by a segmentation fault.
+Are we ready to execute `stack ghci` in `/repo/ghcjs-base-repl`? Yes
 
-The suggested workaround is to execute `stack ghci .` in `/repo/ghcjs-base-repl`. When you execute `stack ghci .` in `/repo/ghcjs-base-repl`, it interprets the project's modules but doesn't interpret modules from `../ghcjs-base`. It instead builds `../ghcjs-base` into `/repo/ghcjs-base-repl`. Thus, `/repo/ghcjs-base` cannot crash GHCJS REPL.
-
-Whenever you change `/repo/ghcjs-base`, you exit the repl and execute `stack ghci .` in `/repo/ghcjs-base-repl` again. This is not ideal, but it's better than nothing. The good thing about executing `stack ghci .` in `/repo/ghcjs-base-repl` is that when it's executed, it only builds changed parts in `/repo/ghcjs-base`. You still have semi-automatic incremental builds and REPL.
+Whenever you change `/repo/ghcjs-base`, you exit the repl and execute `stack ghci` in `/repo/ghcjs-base-repl` again. This is not ideal, but it's better than nothing. The good thing about executing `stack ghci` in `/repo/ghcjs-base-repl` is that when it's executed, it only builds changed parts in `/repo/ghcjs-base`. You still have semi-automatic incremental builds and REPL.
 
 ## Interacting with JavaScript
 
