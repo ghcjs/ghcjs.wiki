@@ -77,7 +77,7 @@ packages:
   extra-dep: true
 ```
 
-It is important to understand `extra-dep` in `packages` field. By default, every package in `packages` is treated as a part of the project. `stack ghci` tries to interpret every module in every package that is a part of the project. Thus, if you executed `stack ghci`, it would interpret `.` and `../ghcjs-base` and be crashed by a segmentation fault. If `extra-dep` was true for `../ghcjs-base`, `../ghcjs-base` would be treated as a local dependency, and it would not be interpreted. By avoiding interpretation of modules in `../ghcjs-base`, you can avoid segmentation faults.
+It is important to understand `extra-dep` in `packages` field. By default, every package in `packages` is treated as a part of the project. `stack ghci` tries to interpret every module in every package that is a part of the project. Thus, if you executed `stack ghci`, it would interpret `.` and `../ghcjs-base` and be crashed by a segmentation fault. If `extra-dep` was true for `../ghcjs-base`, `../ghcjs-base` would be treated as a local dependency, and it would not be interpreted. By avoiding interpretation of modules in `../ghcjs-base`, you can avoid segmentation faults. You are encouraged to learn more about `packages` field in `stack.yaml` configuration documentation on the internet.
 
 You can choose a different combination of resolver and compiler that suits your needs. Set up GHCJS compiler with the following command if you haven't set up the compiler, yet.
 
