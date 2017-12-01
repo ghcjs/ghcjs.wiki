@@ -26,14 +26,14 @@ If you already have a working [node.js](http://nodejs.org/) installation, using 
 
 Since GHCJS programs use the node.js libraries, you need to tell closure to use the externs for them (unless you compiled your program with `-DGHCJS_BROWSER`). Use the following command to minify a file:
 
-    $ ccjs all.js --compilation_level=ADVANCED_OPTIMIZATIONS --externs=node --externs=all.js.externs > all.min.js
+    $ ccjs all.js --compilation_level=ADVANCED_OPTIMIZATIONS --jscomp_off=checkVars --externs=node --externs=all.js.externs > all.min.js
 
 The `all.js.externs` file is required for `ADVANCED_OPTIMIZATION`. It makes sure that Closure Compiler does not rename some things that need to stay the same for the GHCJS RTS.
 
 For debugging, can generate a source map. This lets the JavaScript engine print the original line numbers for exceptions and show the original locations in the debugger. You can also use source maps in node.js:
 
     $ npm install source-map-support
-    $ ccjs all.js --compilation_level=ADVANCED_OPTIMIZATIONS --externs=node --externs=all.js.externs --create_source_map=all.js.min.map > all.min.js.tmp
+    $ ccjs all.js --compilation_level=ADVANCED_OPTIMIZATIONS --jscomp_off=checkVars --externs=node --externs=all.js.externs --create_source_map=all.js.min.map > all.min.js.tmp
     $ echo "//# sourceMappingURL=all.min.js.map" > all.min.js
     $ echo "if(typeof require !== 'undefined') require('source-map-support').install();" >> all.min.js
     $ cat all.min.js.tmp >> all.min.js
@@ -41,7 +41,7 @@ For debugging, can generate a source map. This lets the JavaScript engine print 
 
 If you experience problems with the minified result, you can use the `--debug` option to investigate. This still renames everything, but does not minify the file, and the names are still recognizable:
 
-    $ ccjs all.js --debug --compilation_level=ADVANCED_OPTIMIZATIONS --externs=node --externs=all.js.externs > all.min.js
+    $ ccjs all.js --debug --compilation_level=ADVANCED_OPTIMIZATIONS --jscomp_off=checkVars --externs=node --externs=all.js.externs > all.min.js
 
 Note: If you use other external (not included in the minified javascript file) libraries you'll need to supply more externs. GHCJS currently does not keep track of required externs, this may change in the future.
 
