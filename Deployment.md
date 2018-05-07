@@ -28,7 +28,7 @@ Since GHCJS programs use the node.js libraries, you need to tell closure to use 
 
     $ ccjs all.js --compilation_level=ADVANCED_OPTIMIZATIONS --jscomp_off=checkVars --externs=node --externs=all.js.externs > all.min.js
 
-The `all.js.externs` file is required for `ADVANCED_OPTIMIZATION`. It makes sure that Closure Compiler does not rename some things that need to stay the same for the GHCJS RTS.
+The `all.js.externs` file is required for `ADVANCED_OPTIMIZATION`. It makes sure that Closure Compiler does not rename some things that need to stay the same for the GHCJS RTS. Note that while the `--externs=node` is node specific, the `--externs=all.js.externs` need to be passed in even if the program was compiled with `-DGHCJS_BROWSER`.
 
 For debugging, can generate a source map. This lets the JavaScript engine print the original line numbers for exceptions and show the original locations in the debugger. You can also use source maps in node.js:
 
