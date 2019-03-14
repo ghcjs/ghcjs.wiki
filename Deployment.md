@@ -20,13 +20,19 @@ GHCJS bundles JavaScript sources from packages and the runtime system in the `li
 
 GHCJS produces pretty-printed output that is optimized for readability rather than for size. Simple minifiers can already reduce the size considerably by just stripping whitespace and comments, but [closure compiler](https://developers.google.com/closure/compiler/) can do a far better job. With the `ADVANCED_OPTIMIZATIONS` compilation level, closure compiler will globally rename your program and strip all unused code. Using closure compiler requires some care, sometimes you need annotations in the code, and you have to tell the compiler about external libraries you use by supplying externs. See the [documentation](https://developers.google.com/closure/compiler/docs/compilation_levels) for more details.
 
-If you already have a working [node.js](http://nodejs.org/) installation, newest [closurecompiler](https://github.com/dcodeIO/ClosureCompiler.js) is available as a NPM package 
+If you already have a working [node.js](http://nodejs.org/) installation, an outdated, but convenient [closurecompiler](https://github.com/dcodeIO/ClosureCompiler.js) is available as a NPM package 
 
     $ npm install closurecompiler -g
 
-Since GHCJS programs use the node.js libraries, you need to tell closure to use the externs for them (unless you compiled your program with `-DGHCJS_BROWSER`). Use the following command to minify a file:
+Since GHCJS programs use the node.js libraries, you need to tell closure to use the externs for them (unless you compiled your program with `-DGHCJS_BROWSER`). Note, however, that the extern files are outdated, at least `buffer.js`. Use the following command to minify a file:
 
     $ ccjs all.js --compilation_level=ADVANCED_OPTIMIZATIONS --jscomp_off=checkVars --externs=node --externs=all.js.externs > all.min.js
+
+The newest https://www.npmjs.com/package/google-closure-compiler package can be used without installation via
+
+    $ npx google-closure-compiler --compilation_level=ADVANCED_OPTIMIZATIONS --jscomp_off=checkVars --externs=all.js.externs > all.min.js
+
+but it doesn't understand `--externs=node` so you need to manually include every needed extern file from `node_modules/google-closure-compiler/contrib/nodejs/` (these are just as outdated as the externs bundled in `closurecompiler`).
 
 The `all.js.externs` file is required for `ADVANCED_OPTIMIZATION`. It makes sure that Closure Compiler does not rename some things that need to stay the same for the GHCJS RTS. Note that while the `--externs=node` is node specific, the `--externs=all.js.externs` need to be passed in even if the program was compiled with `-DGHCJS_BROWSER`.
 
