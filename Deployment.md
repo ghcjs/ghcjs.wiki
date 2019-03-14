@@ -24,7 +24,7 @@ If you already have a working [node.js](http://nodejs.org/) installation, an out
 
     $ npm install closurecompiler -g
 
-Since GHCJS programs use the node.js libraries, you need to tell closure to use the externs for them (unless you compiled your program with `-DGHCJS_BROWSER`). Note, however, that the extern files are outdated, at least `buffer.js`. Use the following command to minify a file:
+Since GHCJS programs use the node.js libraries, you need to tell closure to use the externs for them (unless you compiled your program with `-DGHCJS_BROWSER`). Note, however, that the extern files are outdated (at least `buffer.js`, see e.g., https://github.com/google/closure-compiler/issues/3263). Use the following command to minify a file:
 
     $ ccjs all.js --compilation_level=ADVANCED_OPTIMIZATIONS --jscomp_off=checkVars --externs=node --externs=all.js.externs > all.min.js
 
