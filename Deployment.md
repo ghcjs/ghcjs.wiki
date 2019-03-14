@@ -64,6 +64,8 @@ global['runMainAction'] = h$runMainAction;
 
 If you use the square bracket notation, closure compiler will not rename the property, so you can use `global.runMainAction` from other (non-minified) scripts.
 
+Another way to obtain the function wrapper is to call Closure Compiler with `--isolation_mode=IIFE --assume_function_wrapper`.
+
 ### Compression
 
 After minification you can further reduce the payload size by compressing the program. You get the best performance if you use static compression instead of letting the web server compress on the fly. The following configuration makes nginx automatically serve `x.js.gz` when `x.js` is requested:
