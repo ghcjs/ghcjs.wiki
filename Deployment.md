@@ -14,13 +14,13 @@ GHCJS bundles JavaScript sources from packages and the runtime system in the `li
 
 `rts.js` contains the automatically generated parts for the runtime system. The file is always the same for the same compilation settings (there are some differences if you enable profiling or assertions) so you can choose to load it from a static location where it can be cached.
 
-`out.js` contains the compiled Haskell code. See `out.js.stats` for information about how much code comes from each package / module.
+`out.js` contains the compiled Haskell code. See `out.stats` for information about how much code comes from each package / module.
 
 ### Minification
 
 GHCJS produces pretty-printed output that is optimized for readability rather than for size. Simple minifiers can already reduce the size considerably by just stripping whitespace and comments, but [closure compiler](https://developers.google.com/closure/compiler/) can do a far better job. With the `ADVANCED_OPTIMIZATIONS` compilation level, closure compiler will globally rename your program and strip all unused code. Using closure compiler requires some care, sometimes you need annotations in the code, and you have to tell the compiler about external libraries you use by supplying externs. See the [documentation](https://developers.google.com/closure/compiler/docs/compilation_levels) for more details.
 
-If you already have a working [node.js](http://nodejs.org/) installation, using the [closurecompiler](https://github.com/dcodeIO/ClosureCompiler.js) NPM package is the easiest way to get started (note however that the project is outdated and fails for large JS files, as opposed to new upstream Closure Compiler, which however at this point can't easily provide node externs, so the resulting code will only run on the browser). Since closure compiler is written in Java, install a JVM first, then run:
+If you already have a working [node.js](http://nodejs.org/) installation, newest [closurecompiler](https://github.com/dcodeIO/ClosureCompiler.js) is available as a NPM package 
 
     $ npm install closurecompiler -g
 
