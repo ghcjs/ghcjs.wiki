@@ -30,13 +30,13 @@ Since GHCJS programs use the node.js libraries, you need to tell closure to use 
 
 The newest https://www.npmjs.com/package/google-closure-compiler package can be used without installation via
 
-    $ npx google-closure-compiler --compilation_level=ADVANCED_OPTIMIZATIONS --jscomp_off=checkVars --externs=all.js.externs > all.min.js
+    $ npx google-closure-compiler --compilation_level=ADVANCED_OPTIMIZATIONS --jscomp_off=checkVars --externs=all.js.externs all.js > all.min.js
 
 but it doesn't understand `--externs=node` so you need to manually include every needed extern file from `node_modules/google-closure-compiler/contrib/nodejs/` (these are just as outdated as the externs bundled in `closurecompiler`).
 
 The `all.js.externs` file is required for `ADVANCED_OPTIMIZATION`. It makes sure that Closure Compiler does not rename some things that need to stay the same for the GHCJS RTS. Note that while the `--externs=node` is node specific, the `--externs=all.js.externs` need to be passed in even if the program was compiled with `-DGHCJS_BROWSER`.
 
-For debugging, can generate a source map. This lets the JavaScript engine print the original line numbers for exceptions and show the original locations in the debugger. You can also use source maps in node.js:
+For debugging, one can generate a source map. This lets the JavaScript engine print the original line numbers for exceptions and show the original locations in the debugger. You can also use source maps in node.js:
 
     $ npm install source-map-support
     $ ccjs all.js --compilation_level=ADVANCED_OPTIMIZATIONS --jscomp_off=checkVars --externs=node --externs=all.js.externs --create_source_map=all.js.min.map > all.min.js.tmp
